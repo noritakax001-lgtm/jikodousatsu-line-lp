@@ -1,0 +1,114 @@
+:root {
+  --paper: #fbf8f0;
+  --linen: #f2ede2;
+  --sage: #e8eee2;
+  --forest: #244735;
+  --ink: #25362b;
+  --soft-ink: #445448;
+  --line: #d4d9ca;
+  --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.9 "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ol, dl, dd { margin: 0; }
+
+.wf-page { overflow: clip; }
+.wf-section { padding: 76px 24px; }
+.wf-section > * { width: min(100%, 640px); margin-inline: auto; }
+.wf-section > p + p { margin-top: 14px; }
+.wf-section > p { color: var(--soft-ink); }
+.wf-section:nth-of-type(2), .wf-section:nth-of-type(4) { background: var(--linen); }
+
+h1, h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: .025em;
+  text-wrap: pretty;
+}
+
+h1 { font-size: clamp(28px, 4.2vw, 52px); margin-bottom: 19px; }
+h2 { font-size: clamp(25px, 3vw, 34px); margin-bottom: 24px; }
+h3, dt { color: var(--forest); font-weight: 700; }
+
+.wf-hero { background: var(--sage); padding-top: 0; padding-bottom: 54px; text-align: center; }
+.wf-hero .wf-brand { color: var(--forest); font-size: 13px; font-weight: 700; letter-spacing: .2em; margin-bottom: 13px; }
+.wf-hero h1 { width: min(100%, 760px); }
+.wf-hero > p:not(.wf-brand) { text-wrap: pretty; }
+
+.lp-photo { display: block; object-fit: cover; aspect-ratio: 16 / 8; border-radius: 4px; margin-block: 0 24px; }
+.wf-hero .lp-hero { max-width: none; width: calc(100% + 48px); margin-inline: -24px; margin-bottom: 24px; height: clamp(150px, 28vw, 380px); aspect-ratio: auto; object-position: 50% 37%; border-radius: 0; }
+.wf-section .lp-everyday { margin-top: 24px; object-position: 50% 38%; }
+.lp-coaching { object-position: 50% 70%; }
+.lp-faq { aspect-ratio: 16 / 5; object-position: 50% 64%; }
+
+.wf-quote { font-family: var(--serif); font-size: 20px; font-weight: 600; border-left: 2px solid #84947b; padding-left: 14px; }
+.wf-steps, .wf-booking { padding-left: 0; list-style: none; counter-reset: step; }
+.wf-steps { display: grid; gap: 10px; margin-block: 22px; }
+.wf-steps li, .wf-booking li { counter-increment: step; position: relative; padding-left: 52px; }
+.wf-steps li { background: var(--paper); padding-block: 14px; padding-right: 14px; border-radius: 4px; }
+.wf-steps li::before, .wf-booking li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 15px;
+  color: var(--forest);
+  font-family: Georgia, serif;
+  letter-spacing: .07em;
+  font-size: 15px;
+}
+.wf-steps p, .wf-panel p { color: var(--soft-ink); margin-top: 5px; }
+
+.wf-panels { display: grid; gap: 10px; }
+.wf-panel { background: var(--sage); border-radius: 4px; padding: 16px 20px; }
+.wf-section .wf-price { margin-top: 18px; color: var(--forest); }
+.wf-booking { margin-top: 16px; }
+.wf-booking li { padding-block: 8px; }
+.wf-booking li + li { border-top: 1px solid var(--line); }
+
+.wf-faq > div { border-top: 1px solid var(--line); padding-block: 17px; }
+.wf-faq > div:last-child { border-bottom: 1px solid var(--line); }
+.wf-faq dd { margin-top: 7px; color: var(--soft-ink); }
+
+.wf-cta {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 370px);
+  min-height: 54px;
+  padding: 12px 36px 12px 16px;
+  margin-top: 24px;
+  margin-inline: auto;
+  border-radius: 5px;
+  background: var(--forest);
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.wf-cta::after { content: "→"; position: absolute; right: 16px; }
+.wf-cta:hover { background: #183528; }
+.wf-cta:focus-visible { outline: 3px solid #6c884b; outline-offset: 4px; }
+
+.wf-closing { background: var(--sage); text-align: center; }
+.wf-closing h2 { margin-bottom: 17px; }
+.lp-closing { aspect-ratio: 16 / 7; object-position: 50% 62%; }
+.wf-closing p { text-wrap: pretty; }
+
+@media (max-width: 600px) {
+  .wf-section { padding-block: 49px; }
+  .wf-hero { padding-top: 0; padding-bottom: 34px; text-align: left; }
+  .wf-hero .lp-hero { height: clamp(150px, 49vw, 220px); }
+  .wf-hero > p:not(.wf-brand) { text-wrap: wrap; }
+  .wf-cta { width: min(100%, 370px); }
+}
